@@ -16,6 +16,20 @@ public final class DatosDePrueba {
         LOG.info("Usuario generado: {}", usuario);
         return usuario;
     }
+
+    // 9 dígitos: no choca con las cuentas de ParaBank (5 dígitos) y cabe en un int por si el servidor lo parsea.
+    public static String cuentaAleatoria() {
+        return String.valueOf(ThreadLocalRandom.current().nextInt(100_000_000, 1_000_000_000));
+    }
+
+    public static String cuentaDistintaDe(String cuenta) {
+        String otra;
+        do {
+            otra = cuentaAleatoria();
+        } while (otra.equals(cuenta));
+        return otra;
+    }
+
     public static Cliente clienteAleatorio() {
         String clave = UUID.randomUUID().toString().substring(0, 12);
         return new Cliente("Ana", "Perez", "Av. Arequipa 123", "Lima", "Lima", "15001",
